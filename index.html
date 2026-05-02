@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Dashboard — Meridian Advisory</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:   #0B0C0F;
+  --dark2:  #111318;
+  --dark3:  #181B21;
+  --dark4:  #1E222A;
+  --gold:   #C8A96E;
+  --gold2:  #E2CB9A;
+  --gold-dim: rgba(200,169,110,.15);
+  --muted:  #525969;
+  --text:   #8E96A8;
+  --white:  #F3EFE6;
+  --success:#2ECC8A;
+  --danger: #E05C5C;
+  --info:   #5B9CF6;
+}
+
+/* ── BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--dark); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; font-weight: 300; color: var(--white); }
+h1 em, h2 em, h3 em { font-style: italic; color: var(--gold2); }
+a { text-decoration: none; }
+.gold { color: var(--gold); }
+.text-muted-custom { color: var(--muted) !important; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--dark2); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+/* ── NAVBAR ── */
+.navbar { background: rgba(11,12,15,.97) !important; border-bottom: 1px solid rgba(200,169,110,.12); padding: .9rem 0; position: sticky; top: 0; z-index: 1050; }
+.navbar-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--white) !important; letter-spacing: .05em; }
+.navbar-brand span { color: var(--gold); }
+.nav-link { color: var(--muted) !important; font-size: .73rem; letter-spacing: .14em; text-transform: uppercase; transition: color .3s; padding: .4rem .9rem !important; }
+.nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+.navbar-toggler { border-color: rgba(200,169,110,.3); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23C8A96E' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"); }
+.btn-nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold) !important; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; padding: .4rem 1.2rem; transition: all .3s; }
+.btn-nav-cta:hover { background: var(--gold); color: var(--dark) !important; }
+
+/* ── HERO ── */
+.hero-section { position: relative; min-height: 72vh; display: flex; align-items: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=90&fit=crop'); background-size: cover; background-position: center; filter: brightness(.18); transition: transform 10s ease; }
+.hero-section:hover .hero-bg { transform: scale(1.04); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(11,12,15,.5) 0%, transparent 60%, rgba(11,12,15,.8) 100%); }
+.hero-overlay2 { position: absolute; bottom: 0; left: 0; right: 0; height: 180px; background: linear-gradient(to top, var(--dark), transparent); }
+.eyebrow { font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: .8rem; }
+.eyebrow::before, .eyebrow::after { content: ''; width: 30px; height: 1px; background: var(--gold); opacity: .5; }
+.hero-section h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.06; }
+.hero-stat-card { background: rgba(255,255,255,.04); border: 1px solid rgba(200,169,110,.15); padding: 1.2rem 1.4rem; backdrop-filter: blur(6px); transition: border-color .3s; }
+.hero-stat-card:hover { border-color: var(--gold); }
+.hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold2); line-height: 1; }
+.hero-stat-label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
+
+/* ── SECTION BASE ── */
+.section-dark { background: var(--dark); }
+.section-dark2 { background: var(--dark2); }
+.section-dark3 { background: var(--dark3); }
+.sec-tag { font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: .6rem; }
+.gold-bar { width: 40px; height: 2px; background: var(--gold); opacity: .6; margin: .9rem 0 1.8rem; }
+
+/* ── GALLERY ── */
+.gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 190px; gap: 3px; }
+.gl { overflow: hidden; position: relative; }
+.gl:first-child { grid-row: 1/3; }
+.gl img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: brightness(.78) saturate(.7) contrast(1.06); transition: transform .7s, filter .5s; display: block; }
+.gl:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.05); }
+.gl-label { position: absolute; bottom: 0; left: 0; right: 0; padding: .6rem 1rem; background: linear-gradient(to top, rgba(11,12,15,.8), transparent); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold2); opacity: 0; transition: opacity .4s; }
+.gl:hover .gl-label { opacity: 1; }
+
+/* ── CONTACT METHOD CARDS ── */
+.contact-card { background: var(--dark3); border: 1px solid var(--dark4); border-bottom: 2px solid transparent; padding: 2rem 1.6rem; height: 100%; transition: border-color .3s, background .3s, transform .3s; }
+.contact-card:hover { border-color: var(--dark4); border-bottom-color: var(--gold); background: var(--dark4); transform: translateY(-4px); }
+.contact-icon { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(200,169,110,.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--gold); margin-bottom: 1rem; transition: border-color .3s; }
+.contact-card:hover .contact-icon { border-color: var(--gold); }
+.contact-label { font-size: .63rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+.contact-value { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white); line-height: 1.4; }
+.contact-sub { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+
+/* ── MAP ── */
+.map-container { border: 1px solid rgba(200,169,110,.15); overflow: hidden; position: relative; }
+.map-container iframe { display: block; width: 100%; height: 420px; filter: invert(88%) hue-rotate(180deg) brightness(.8) saturate(.6); transition: filter .4s; }
+.map-container:hover iframe { filter: invert(82%) hue-rotate(180deg) brightness(.88) saturate(.75); }
+.map-badge { position: absolute; top: 1rem; left: 1rem; background: var(--dark); border: 1px solid var(--gold); padding: .4rem .9rem; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); z-index: 10; }
+.office-card { background: var(--dark3); border: 1px solid var(--dark4); padding: 1.6rem 1.4rem; height: 100%; transition: background .3s, border-color .3s; }
+.office-card:hover { background: var(--dark4); border-color: rgba(200,169,110,.25); }
+.office-city { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); margin-bottom: .5rem; }
+.office-tel { color: var(--gold); font-size: .78rem; }
+
+/* ── FORM ── */
+.form-wrapper { background: var(--dark3); border: 1px solid var(--dark4); padding: 2.5rem; }
+.form-control, .form-select { background: rgba(255,255,255,.04) !important; border: 1px solid #252830 !important; color: var(--white) !important; font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 300; padding: .75rem 1rem; border-radius: 0 !important; transition: border-color .3s, background .3s !important; }
+.form-control::placeholder { color: var(--muted) !important; }
+.form-control:focus, .form-select:focus { border-color: var(--gold) !important; background: rgba(200,169,110,.05) !important; box-shadow: none !important; }
+.form-select option { background: var(--dark2); color: var(--white); }
+.form-label { font-size: .63rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+.btn-gold { background: transparent; border: 1px solid var(--gold); color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; padding: .85rem 2.2rem; border-radius: 0; position: relative; overflow: hidden; transition: color .35s; }
+.btn-gold::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-101%); transition: transform .35s; }
+.btn-gold:hover { color: var(--dark); }
+.btn-gold:hover::before { transform: translateX(0); }
+.btn-gold span { position: relative; z-index: 1; }
+.btn-outline-gold { border: 1px solid rgba(200,169,110,.3); color: var(--text); font-size: .72rem; letter-spacing: .1em; padding: .5rem 1.2rem; border-radius: 0; transition: all .3s; }
+.btn-outline-gold:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+
+/* ── FAQ ── */
+.faq-item { background: var(--dark3); border: 1px solid var(--dark4); margin-bottom: 2px; }
+details.faq-item summary { padding: 1.3rem 1.6rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: .88rem; color: var(--white); transition: color .3s; user-select: none; }
+details.faq-item summary::-webkit-details-marker { display: none; }
+details.faq-item summary::after { content: '\F282'; font-family: 'bootstrap-icons'; color: var(--muted); font-size: .9rem; transition: transform .3s, color .3s; }
+details.faq-item[open] summary { color: var(--gold); }
+details.faq-item[open] summary::after { transform: rotate(180deg); color: var(--gold); }
+.faq-body { padding: .2rem 1.6rem 1.3rem; font-size: .82rem; color: var(--muted); line-height: 1.85; border-top: 1px solid var(--dark4); }
+
+/* ── DASHBOARD ── */
+.dashboard-section { background: var(--dark2); }
+.dash-stat { background: var(--dark3); border: 1px solid var(--dark4); padding: 1.5rem 1.6rem; height: 100%; transition: border-color .3s, transform .3s; }
+.dash-stat:hover { border-color: rgba(200,169,110,.3); transform: translateY(-3px); }
+.dash-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; line-height: 1; color: var(--gold2); }
+.dash-stat-label { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .4rem; }
+.dash-stat-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.dash-stat-icon.gold-bg { background: var(--gold-dim); color: var(--gold); }
+.dash-stat-icon.green-bg { background: rgba(46,204,138,.1); color: var(--success); }
+.dash-stat-icon.blue-bg { background: rgba(91,156,246,.1); color: var(--info); }
+.dash-stat-icon.red-bg { background: rgba(224,92,92,.1); color: var(--danger); }
+.dash-badge { font-size: .65rem; letter-spacing: .08em; padding: .25rem .7rem; border-radius: 2px; font-weight: 400; }
+.badge-new { background: rgba(91,156,246,.15); color: var(--info); border: 1px solid rgba(91,156,246,.25); }
+.badge-progress { background: rgba(200,169,110,.12); color: var(--gold); border: 1px solid rgba(200,169,110,.25); }
+.badge-done { background: rgba(46,204,138,.12); color: var(--success); border: 1px solid rgba(46,204,138,.25); }
+.badge-urgent { background: rgba(224,92,92,.12); color: var(--danger); border: 1px solid rgba(224,92,92,.25); }
+
+/* ── TABLE ── */
+.dash-table { background: var(--dark3); border: 1px solid var(--dark4); width: 100%; }
+.dash-table th { background: var(--dark4); color: var(--gold); font-size: .63rem; letter-spacing: .18em; text-transform: uppercase; padding: .9rem 1.2rem; border: none; font-weight: 400; }
+.dash-table td { padding: .9rem 1.2rem; border-top: 1px solid var(--dark4); color: var(--text); font-size: .83rem; vertical-align: middle; }
+.dash-table tr { transition: background .2s; }
+.dash-table tbody tr:hover { background: rgba(200,169,110,.04); }
+.client-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(200,169,110,.2); }
+.client-avatar-placeholder { width: 32px; height: 32px; border-radius: 50%; background: var(--gold-dim); display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-weight: 600; border: 1px solid rgba(200,169,110,.2); }
+
+/* ── CHART BAR ── */
+.mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 50px; }
+.mini-bar { flex: 1; background: var(--gold-dim); border-radius: 2px 2px 0 0; transition: background .3s; cursor: pointer; position: relative; }
+.mini-bar:hover { background: rgba(200,169,110,.35); }
+.mini-bar.active { background: rgba(200,169,110,.5); }
+
+/* ── SERVICES ── */
+.svc-card { background: var(--dark3); border: 1px solid var(--dark4); padding: 2rem 1.8rem; height: 100%; border-bottom: 2px solid transparent; transition: all .3s; }
+.svc-card:hover { background: var(--dark4); border-bottom-color: var(--gold); transform: translateY(-4px); }
+.svc-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold-dim); font-weight: 600; line-height: 1; margin-bottom: .5rem; }
+.svc-title { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: .6rem; font-weight: 400; }
+
+/* ── TEAM ── */
+.team-card { position: relative; overflow: hidden; }
+.team-card img { width: 100%; height: 280px; object-fit: cover; object-position: center top; filter: grayscale(25%) brightness(.9); transition: filter .5s, transform .6s; display: block; }
+.team-card:hover img { filter: grayscale(0%) brightness(1); transform: scale(1.05); }
+.team-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.2rem; background: linear-gradient(to top, rgba(11,12,15,.93) 55%, transparent); transform: translateY(4px); transition: transform .35s; }
+.team-card:hover .team-overlay { transform: translateY(0); }
+.team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); }
+.team-role { font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+
+/* ── SOCIALS ── */
+.social-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(200,169,110,.2); color: var(--muted); font-size: 1rem; transition: all .3s; border-radius: 0; }
+.social-link:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+/* ── FOOTER ── */
+footer { background: var(--dark); border-top: 1px solid rgba(200,169,110,.1); }
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--white); }
+.footer-brand span { color: var(--gold); }
+.footer-link { color: var(--muted); font-size: .78rem; transition: color .3s; display: block; margin-bottom: .4rem; }
+.footer-link:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid var(--dark3); padding-top: 1.2rem; }
+
+/* ── TOAST ── */
+#successToast { background: var(--dark3); border: 1px solid var(--gold); border-radius: 0; color: var(--white); }
+
+/* ── RESPONSIVE FIXES ── */
+@media(max-width:768px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gl:first-child { grid-row: auto; grid-column: 1/-1; }
+  .hero-section { min-height: 85vh; }
+}
+@media(max-width:576px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .form-wrapper { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Meridian<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#locations">Locations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+        <li class="nav-item ms-lg-3"><a class="nav-link btn-nav-cta px-3" href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay2"></div>
+  <div class="container position-relative z-1 py-5">
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-lg-8">
+        <div class="eyebrow justify-content-center">Meridian Advisory Group</div>
+        <h1 class="mb-3">Where Strategy<br>Meets <em>Execution</em></h1>
+        <p class="text-muted-custom fs-6 mb-4">Trusted by 200+ organisations across 4 continents to navigate complexity and drive measurable growth.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="#contact" class="btn-gold"><span>Get In Touch <i class="bi bi-arrow-right ms-2"></i></span></a>
+          <a href="#dashboard" class="btn-outline-gold btn">View Dashboard</a>
+        </div>
+      </div>
+    </div>
+    <!-- STATS ROW -->
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-3">
+        <div class="hero-stat-card text-center"><div class="hero-stat-num">200+</div><div class="hero-stat-label">Global Clients</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="hero-stat-card text-center"><div class="hero-stat-num">4</div><div class="hero-stat-label">Continents</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="hero-stat-card text-center"><div class="hero-stat-num">18yr</div><div class="hero-stat-label">Experience</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="hero-stat-card text-center"><div class="hero-stat-num">$4B+</div><div class="hero-stat-label">Value Created</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<div class="gallery-grid">
+  <div class="gl"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=92&fit=crop" alt="Boardroom"><div class="gl-label">Executive Boardroom</div></div>
+  <div class="gl"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&q=92&fit=crop&crop=top" alt="Strategy"><div class="gl-label">Strategic Analysis</div></div>
+  <div class="gl"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=500&q=92&fit=crop" alt="Partners"><div class="gl-label">Client Partnerships</div></div>
+  <div class="gl"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&q=92&fit=crop" alt="Offices"><div class="gl-label">Our Offices</div></div>
+  <div class="gl"><img src="https://images.unsplash.com/photo-1542744094-24638eff58bb?w=500&q=92&fit=crop&crop=top" alt="Workshop"><div class="gl-label">Leadership Workshops</div></div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="section-dark py-5" id="services">
+  <div class="container py-4">
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <span class="sec-tag">What We Do</span>
+        <h2>Our <em>Services</em></h2>
+        <div class="gold-bar"></div>
+      </div>
+    </div>
+    <div class="row g-0" style="gap:2px; background:#1A1C20;">
+      <div class="col-12 col-md-6 col-lg-4 p-0"><div class="svc-card h-100"><div class="svc-num">01</div><div class="svc-title">Corporate Strategy</div><p class="small text-muted-custom mb-0">Direction, priorities and competitive positioning for long-term value creation.</p></div></div>
+      <div class="col-12 col-md-6 col-lg-4 p-0"><div class="svc-card h-100"><div class="svc-num">02</div><div class="svc-title">Digital Transformation</div><p class="small text-muted-custom mb-0">Reimagining operations and customer experiences through technology.</p></div></div>
+      <div class="col-12 col-md-6 col-lg-4 p-0"><div class="svc-card h-100"><div class="svc-num">03</div><div class="svc-title">Mergers &amp; Acquisitions</div><p class="small text-muted-custom mb-0">End-to-end M&amp;A advisory from target identification to full integration.</p></div></div>
+      <div class="col-12 col-md-6 col-lg-4 p-0"><div class="svc-card h-100"><div class="svc-num">04</div><div class="svc-title">Operational Excellence</div><p class="small text-muted-custom mb-0">Lean methods that eliminate waste and unlock sustainable cost efficiencies.</p></div></div>
+      <div class="col-12 col-md-6 col-lg-4 p-0"><div class="svc-card h-100"><div class="svc-num">05</div><div class="svc-title">Risk &amp; Compliance</div><p class="small text-muted-custom mb-0">Identifying and mitigating enterprise risk across all global jurisdictions.</p></div></div>
+      <div class="col-12 col-md-6 col-lg-4 p-0"><div class="svc-card h-100"><div class="svc-num">06</div><div class="svc-title">ESG &amp; Sustainability</div><p class="small text-muted-custom mb-0">Frameworks that satisfy investors, regulators and all key stakeholders.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TEAM ═══════════════ -->
+<section class="section-dark2 py-5" id="team">
+  <div class="container py-4">
+    <div class="row mb-4">
+      <div class="col"><span class="sec-tag">Our People</span><h2>Senior <em>Partners</em></h2><div class="gold-bar"></div></div>
+    </div>
+    <div class="row g-0" style="gap:2px; background:#1A1C20;">
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="team-card"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=420&q=92&fit=crop&crop=top" alt="James Harrington"><div class="team-overlay"><div class="team-name">James Harrington</div><div class="team-role">Managing Partner</div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="team-card"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=420&q=92&fit=crop&crop=top" alt="Priya Nair"><div class="team-overlay"><div class="team-name">Priya Nair</div><div class="team-role">Partner, Strategy</div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="team-card"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=420&q=92&fit=crop&crop=top" alt="Marcus Cole"><div class="team-overlay"><div class="team-name">Marcus Cole</div><div class="team-role">Partner, Operations</div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="team-card"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=420&q=92&fit=crop&crop=top" alt="Elena Vasquez"><div class="team-overlay"><div class="team-name">Elena Vasquez</div><div class="team-role">Partner, Finance</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MAP + LOCATIONS ═══════════════ -->
+<section class="section-dark py-5" id="locations">
+  <div class="container py-4">
+    <div class="row mb-4">
+      <div class="col"><span class="sec-tag">Find Us</span><h2>India &amp; <em>Global Offices</em></h2><div class="gold-bar"></div></div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-12">
+        <div class="map-container">
+          <div class="map-badge"><i class="bi bi-geo-alt-fill me-1"></i> India HQ — Mumbai</div>
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=68.1%2C8.0%2C97.4%2C37.1&layer=mapnik&marker=19.0760,72.8777" title="Meridian Advisory India" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="row g-0" style="gap:2px; background:#1A1C20;">
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="office-card h-100"><div class="office-city"><i class="bi bi-building me-2 gold"></i>Mumbai</div><p class="small text-muted-custom mb-1">BKC, G-Block, Mumbai<br>Maharashtra 400051</p><div class="office-tel"><i class="bi bi-telephone me-1"></i>+91 22 6130 7400</div></div></div>
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="office-card h-100"><div class="office-city"><i class="bi bi-building me-2 gold"></i>New York</div><p class="small text-muted-custom mb-1">245 Park Avenue, Suite 3900<br>New York, NY 10167</p><div class="office-tel"><i class="bi bi-telephone me-1"></i>+1 (212) 948-7300</div></div></div>
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="office-card h-100"><div class="office-city"><i class="bi bi-building me-2 gold"></i>London</div><p class="small text-muted-custom mb-1">30 St Mary Axe, Level 22<br>London EC3A 8BF</p><div class="office-tel"><i class="bi bi-telephone me-1"></i>+44 20 7946 0320</div></div></div>
+      <div class="col-12 col-sm-6 col-lg-3 p-0"><div class="office-card h-100"><div class="office-city"><i class="bi bi-building me-2 gold"></i>Singapore</div><p class="small text-muted-custom mb-1">1 Raffles Place, Tower 2<br>Singapore 048616</p><div class="office-tel"><i class="bi bi-telephone me-1"></i>+65 6234 8800</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="section-dark2 py-5" id="faq">
+  <div class="container py-4">
+    <div class="row mb-4">
+      <div class="col-lg-6"><span class="sec-tag">Common Questions</span><h2>Frequently <em>Asked</em></h2><div class="gold-bar"></div></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-12 col-lg-6">
+        <details class="faq-item"><summary>What industries do you specialise in?</summary><div class="faq-body">Financial services, healthcare, technology, energy, consumer goods and industrial sectors — our cross-industry view surfaces solutions that sector-specific firms often miss.</div></details>
+        <details class="faq-item"><summary>How long does a typical engagement last?</summary><div class="faq-body">Diagnostic projects run 4–8 weeks; large-scale transformation programmes span 12–24 months, always tailored to your organisational capacity and timeline.</div></details>
+        <details class="faq-item"><summary>Do you work with mid-market companies?</summary><div class="faq-body">Yes — from $50M+ revenue mid-market firms to Fortune 100 enterprises. Our teams deliver institutional-quality insight at every scale.</div></details>
+      </div>
+      <div class="col-12 col-lg-6">
+        <details class="faq-item"><summary>How are fees structured?</summary><div class="faq-body">Fixed-project pricing, retainer arrangements, or performance-based models. Full transparency — detailed scope and cost proposal before any work begins, no hidden fees.</div></details>
+        <details class="faq-item"><summary>How do you protect confidential information?</summary><div class="faq-body">Mutual NDAs from day one, strict information barriers between client teams, and ISO 27001-aligned data security protocols. Confidentiality is foundational to our practice.</div></details>
+        <details class="faq-item"><summary>Can we engage for a single scoped project?</summary><div class="faq-body">Absolutely. Many long-term partnerships began as a single focused assessment or market-entry study — no ongoing commitment required to get started.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<section class="dashboard-section py-5" id="dashboard">
+  <div class="container py-4">
+    <div class="row mb-4 align-items-end">
+      <div class="col-lg-6"><span class="sec-tag">Internal Portal</span><h2>Client Inquiry <em>Dashboard</em></h2><div class="gold-bar mb-0"></div></div>
+      <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+        <button class="btn btn-outline-gold me-2" onclick="filterTable('all')"><i class="bi bi-grid me-1"></i>All</button>
+        <button class="btn btn-outline-gold me-2" onclick="filterTable('new')"><i class="bi bi-circle me-1"></i>New</button>
+        <button class="btn btn-outline-gold me-2" onclick="filterTable('progress')"><i class="bi bi-arrow-clockwise me-1"></i>In Progress</button>
+        <button class="btn btn-outline-gold" onclick="filterTable('done')"><i class="bi bi-check-circle me-1"></i>Done</button>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="dash-stat">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="dash-stat-icon gold-bg"><i class="bi bi-envelope"></i></div>
+            <div class="mini-chart">
+              <div class="mini-bar" style="height:40%"></div><div class="mini-bar" style="height:60%"></div><div class="mini-bar" style="height:80%"></div><div class="mini-bar active" style="height:100%"></div>
+            </div>
+          </div>
+          <div class="dash-stat-num" id="totalCount">24</div>
+          <div class="dash-stat-label">Total Inquiries</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="dash-stat">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="dash-stat-icon blue-bg"><i class="bi bi-stars"></i></div>
+            <div class="mini-chart">
+              <div class="mini-bar" style="height:50%"></div><div class="mini-bar" style="height:30%"></div><div class="mini-bar" style="height:70%"></div><div class="mini-bar active" style="height:90%"></div>
+            </div>
+          </div>
+          <div class="dash-stat-num" id="newCount">8</div>
+          <div class="dash-stat-label">New This Week</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="dash-stat">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="dash-stat-icon green-bg"><i class="bi bi-check2-all"></i></div>
+            <div class="mini-chart">
+              <div class="mini-bar" style="height:30%"></div><div class="mini-bar" style="height:50%"></div><div class="mini-bar" style="height:60%"></div><div class="mini-bar active" style="height:85%"></div>
+            </div>
+          </div>
+          <div class="dash-stat-num" id="doneCount">11</div>
+          <div class="dash-stat-label">Resolved</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="dash-stat">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="dash-stat-icon red-bg"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="mini-chart">
+              <div class="mini-bar" style="height:20%"></div><div class="mini-bar" style="height:40%"></div><div class="mini-bar" style="height:30%"></div><div class="mini-bar active" style="height:55%"></div>
+            </div>
+          </div>
+          <div class="dash-stat-num" id="urgentCount">5</div>
+          <div class="dash-stat-label">Urgent / Pending</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="row">
+      <div class="col-12">
+        <div class="table-responsive">
+          <table class="dash-table w-100" id="inquiryTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Client</th><th>Company</th><th>Service</th><th>Budget</th><th>Date</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr data-status="new"><td class="text-muted-custom">001</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">AK</div><span>Arjun Kapoor</span></div></td><td>TechNova India</td><td>Digital Transformation</td><td>$150K–$500K</td><td>28 Apr 2025</td><td><span class="dash-badge badge-new">New</span></td><td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td></tr>
+              <tr data-status="progress"><td class="text-muted-custom">002</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">SR</div><span>Sneha Rao</span></div></td><td>Prism Capital</td><td>M&amp;A Advisory</td><td>$1M+</td><td>27 Apr 2025</td><td><span class="dash-badge badge-progress">In Progress</span></td><td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td></tr>
+              <tr data-status="done"><td class="text-muted-custom">003</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">MJ</div><span>Marcus Johnson</span></div></td><td>Apex Logistics</td><td>Operational Excellence</td><td>$50K–$150K</td><td>25 Apr 2025</td><td><span class="dash-badge badge-done">Resolved</span></td><td><button class="btn btn-outline-gold btn-sm" disabled><i class="bi bi-check-all"></i></button></td></tr>
+              <tr data-status="urgent"><td class="text-muted-custom">004</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">PC</div><span>Pooja Chandra</span></div></td><td>NovaMed Health</td><td>ESG &amp; Sustainability</td><td>$500K–$1M</td><td>24 Apr 2025</td><td><span class="dash-badge badge-urgent">Urgent</span></td><td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td></tr>
+              <tr data-status="new"><td class="text-muted-custom">005</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">DL</div><span>David Lee</span></div></td><td>Quantum Ventures</td><td>Corporate Strategy</td><td>$150K–$500K</td><td>23 Apr 2025</td><td><span class="dash-badge badge-new">New</span></td><td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td></tr>
+              <tr data-status="progress"><td class="text-muted-custom">006</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">RM</div><span>Riya Mehta</span></div></td><td>BlueShore Finance</td><td>Risk &amp; Compliance</td><td>$1M+</td><td>22 Apr 2025</td><td><span class="dash-badge badge-progress">In Progress</span></td><td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td></tr>
+              <tr data-status="done"><td class="text-muted-custom">007</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">TK</div><span>Thomas Klein</span></div></td><td>EuroPack GmbH</td><td>Market Entry</td><td>$50K–$150K</td><td>20 Apr 2025</td><td><span class="dash-badge badge-done">Resolved</span></td><td><button class="btn btn-outline-gold btn-sm" disabled><i class="bi bi-check-all"></i></button></td></tr>
+              <tr data-status="new"><td class="text-muted-custom">008</td><td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">NP</div><span>Nisha Patel</span></div></td><td>GreenBridge Energy</td><td>ESG &amp; Sustainability</td><td>$500K–$1M</td><td>19 Apr 2025</td><td><span class="dash-badge badge-new">New</span></td><td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT + INQUIRY ═══════════════ -->
+<section class="section-dark3 py-5" id="contact">
+  <div class="container py-4">
+    <div class="row mb-5 justify-content-center text-center">
+      <div class="col-lg-7">
+        <span class="sec-tag">Get In Touch</span>
+        <h2>Contact &amp; <em>Inquiry</em></h2>
+        <div class="gold-bar mx-auto"></div>
+        <p class="text-muted-custom small">A senior advisor will respond within one business day.</p>
+      </div>
+    </div>
+
+    <!-- CONTACT METHOD CARDS -->
+    <div class="row g-3 mb-5">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto"><i class="bi bi-telephone-fill"></i></div>
+          <div class="contact-label">Direct Line</div>
+          <div class="contact-value">+91 22 6130 7400</div>
+          <div class="contact-sub">Mon–Fri, 9am–7pm IST</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto"><i class="bi bi-envelope-fill"></i></div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">hello@meridian<br>advisory.com</div>
+          <div class="contact-sub">Reply within 24 hours</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="contact-label">India HQ</div>
+          <div class="contact-value">BKC, G-Block<br>Mumbai, MH 400051</div>
+          <div class="contact-sub">By appointment</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto"><i class="bi bi-clock-fill"></i></div>
+          <div class="contact-label">Office Hours</div>
+          <div class="contact-value">Mon–Fri<br>9:00 AM – 7:00 PM</div>
+          <div class="contact-sub">IST · All global offices</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM + SOCIALS -->
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="form-wrapper">
+          <h4 class="mb-4">Submit an <em>Inquiry</em></h4>
+          <form id="inquiryForm" onsubmit="saveInquiry(event)">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" id="iFirstName" placeholder="Alexandra" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="iLastName" placeholder="Chen" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="iEmail" placeholder="alex@company.com" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="iPhone" placeholder="+91 98765 43210">
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Company</label>
+                <input type="text" class="form-control" id="iCompany" placeholder="Acme Corporation" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Your Role</label>
+                <input type="text" class="form-control" id="iRole" placeholder="CEO / Director">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Service of Interest</label>
+                <select class="form-select" id="iService" required>
+                  <option value="" disabled selected>— Select a service area —</option>
+                  <optgroup label="Strategy">
+                    <option>Corporate Strategy &amp; Transformation</option>
+                    <option>Market Entry &amp; Expansion</option>
+                    <option>Mergers, Acquisitions &amp; Due Diligence</option>
+                  </optgroup>
+                  <optgroup label="Operations">
+                    <option>Operational Excellence &amp; Lean</option>
+                    <option>Technology &amp; Digital Transformation</option>
+                  </optgroup>
+                  <optgroup label="Finance">
+                    <option>Financial Advisory &amp; Restructuring</option>
+                    <option>Risk Management &amp; Compliance</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option>ESG &amp; Sustainability Strategy</option>
+                    <option>General Inquiry</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Budget Range</label>
+                <select class="form-select" id="iBudget">
+                  <option value="" disabled selected>— Select a range —</option>
+                  <option>Under $50,000</option>
+                  <option>$50,000 – $150,000</option>
+                  <option>$150,000 – $500,000</option>
+                  <option>$500,000 – $1M</option>
+                  <option>$1M+</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Preferred Timeline</label>
+                <select class="form-select" id="iTimeline">
+                  <option value="" disabled selected>— Select timeline —</option>
+                  <option>Immediately</option>
+                  <option>Within 1 month</option>
+                  <option>1–3 months</option>
+                  <option>3–6 months</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">How Can We Help?</label>
+                <textarea class="form-control" id="iMessage" rows="4" placeholder="Describe your challenge or the outcomes you are looking to achieve…"></textarea>
+              </div>
+              <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <button type="submit" class="btn-gold"><span>Send Inquiry <i class="bi bi-arrow-right ms-2"></i></span></button>
+                <span class="small text-muted-custom"><i class="bi bi-shield-lock me-1 gold"></i>Your data is encrypted and secure.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="col-12 col-lg-4">
+        <div class="form-wrapper mb-3">
+          <h5 class="mb-3"><em>Connect</em> With Us</h5>
+          <p class="small text-muted-custom mb-3">Follow us on social media for insights, news and advisory perspectives.</p>
+          <div class="d-flex gap-2 mb-4">
+            <a href="#" class="social-link" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link" title="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+          <div class="gold-bar"></div>
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-telephone gold fs-5"></i>
+            <div><div class="contact-label">Mumbai</div><div class="small" style="color:var(--white)">+91 22 6130 7400</div></div>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-telephone gold fs-5"></i>
+            <div><div class="contact-label">New York</div><div class="small" style="color:var(--white)">+1 (212) 948-7300</div></div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-envelope gold fs-5"></i>
+            <div><div class="contact-label">Email</div><div class="small" style="color:var(--white)">hello@meridianadvisory.com</div></div>
+          </div>
+        </div>
+
+        <div class="form-wrapper">
+          <h5 class="mb-3">Response <em>Times</em></h5>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--dark4)!important">
+            <span class="small text-muted-custom">General Inquiry</span>
+            <span class="dash-badge badge-done">24 hrs</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--dark4)!important">
+            <span class="small text-muted-custom">Strategy Project</span>
+            <span class="dash-badge badge-progress">48 hrs</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--dark4)!important">
+            <span class="small text-muted-custom">M&amp;A Advisory</span>
+            <span class="dash-badge badge-progress">48 hrs</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2">
+            <span class="small text-muted-custom">Urgent / Crisis</span>
+            <span class="dash-badge badge-urgent">4 hrs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-lg-4">
+        <div class="footer-brand mb-3">Meridian<span>.</span></div>
+        <p class="small text-muted-custom mb-3">Strategic advisory that integrates insight with execution capability. Senior-led, globally connected, results-driven.</p>
+        <div class="d-flex gap-2">
+          <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="sec-tag mb-3">Services</p>
+        <a href="#" class="footer-link">Corporate Strategy</a>
+        <a href="#" class="footer-link">Digital Transformation</a>
+        <a href="#" class="footer-link">M&amp;A Advisory</a>
+        <a href="#" class="footer-link">ESG Strategy</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="sec-tag mb-3">Company</p>
+        <a href="#" class="footer-link">About Us</a>
+        <a href="#" class="footer-link">Our Team</a>
+        <a href="#" class="footer-link">Careers</a>
+        <a href="#" class="footer-link">Insights</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="sec-tag mb-3">Offices</p>
+        <a href="#" class="footer-link">Mumbai</a>
+        <a href="#" class="footer-link">New York</a>
+        <a href="#" class="footer-link">London</a>
+        <a href="#" class="footer-link">Singapore</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="sec-tag mb-3">Legal</p>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Use</a>
+        <a href="#" class="footer-link">Cookie Policy</a>
+        <a href="#" class="footer-link">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span class="small text-muted-custom">&copy; 2025 Meridian Advisory Group. All rights reserved.</span>
+      <span class="small text-muted-custom"><i class="bi bi-shield-check me-1 gold"></i>ISO 27001 Certified &nbsp;·&nbsp; <i class="bi bi-award me-1 gold"></i>Top 50 Consulting Firms 2024</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:2000">
+  <div id="successToast" class="toast align-items-center" role="alert">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check-circle-fill me-2" style="color:var(--success)"></i>Inquiry submitted &amp; saved to dashboard!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── SAVE INQUIRY TO DASHBOARD ──
+let inquiryCount = 24;
+let newCount = 8;
+
+function saveInquiry(e) {
+  e.preventDefault();
+  const fn = document.getElementById('iFirstName').value;
+  const ln = document.getElementById('iLastName').value;
+  const company = document.getElementById('iCompany').value;
+  const service = document.getElementById('iService').value;
+  const budget = document.getElementById('iBudget').value || '—';
+  const today = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+  inquiryCount++; newCount++;
+  document.getElementById('totalCount').textContent = inquiryCount;
+  document.getElementById('newCount').textContent = newCount;
+  const initials = (fn[0] || '') + (ln[0] || '');
+  const row = document.createElement('tr');
+  row.setAttribute('data-status', 'new');
+  row.innerHTML = `<td class="text-muted-custom">${String(inquiryCount).padStart(3,'0')}</td>
+    <td><div class="d-flex align-items-center gap-2"><div class="client-avatar-placeholder">${initials.toUpperCase()}</div><span>${fn} ${ln}</span></div></td>
+    <td>${company}</td><td>${service}</td><td>${budget}</td><td>${today}</td>
+    <td><span class="dash-badge badge-new">New</span></td>
+    <td><button class="btn btn-outline-gold btn-sm" onclick="markDone(this)"><i class="bi bi-check"></i></button></td>`;
+  document.getElementById('tableBody').prepend(row);
+  const toast = new bootstrap.Toast(document.getElementById('successToast'));
+  toast.show();
+  document.getElementById('inquiryForm').reset();
+}
+
+// ── MARK AS DONE ──
+function markDone(btn) {
+  const row = btn.closest('tr');
+  row.querySelector('.dash-badge').className = 'dash-badge badge-done';
+  row.querySelector('.dash-badge').textContent = 'Resolved';
+  row.setAttribute('data-status','done');
+  btn.innerHTML = '<i class="bi bi-check-all"></i>';
+  btn.disabled = true;
+  const done = parseInt(document.getElementById('doneCount').textContent);
+  document.getElementById('doneCount').textContent = done + 1;
+}
+
+// ── FILTER TABLE ──
+function filterTable(status) {
+  document.querySelectorAll('#tableBody tr').forEach(row => {
+    const s = row.getAttribute('data-status');
+    row.style.display = (status === 'all' || s === status) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
